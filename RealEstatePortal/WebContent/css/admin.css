@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════
+   ESTATE — Admin Panel Additional Styles
+   Appended to style.css or loaded separately as admin.css
+═══════════════════════════════════════════════════════════ */
+
+/* Override navbar for admin - no fixed positioning */
+.admin-layout .navbar {
+  position: relative;
+  display: none; /* Admin uses sidebar nav instead */
+}
+
+/* Admin body shouldn't have navbar offset */
+.admin-layout {
+  padding-top: 0;
+}
+
+/* Responsive admin */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 200px;
+  }
+  .admin-main {
+    margin-left: 200px;
+  }
+}
+
+@media (max-width: 680px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-main {
+    margin-left: 0;
+  }
+  .sidebar .sidebar-section {
+    display: flex;
+  }
+  .sidebar a {
+    padding: 8px 12px;
+    font-size: 12px;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+  .sidebar a.active,
+  .sidebar a:hover {
+    border-left: none;
+    border-bottom-color: var(--gold);
+  }
+  .prop-stat-row {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* Form error highlight */
+.form-control.error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(224,85,85,0.15) !important;
+}
+
+/* Action button group */
+.action-group {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Booking status badge colours */
+.status-pending   { background: rgba(100,180,255,0.12); color: #6ab4ff; }
+.status-confirmed { background: rgba(76,175,80,0.12);   color: #4caf50; }
+.status-cancelled { background: rgba(224,85,85,0.12);   color: #e05555; }
+
+/* Detail grid responsive */
+@media (max-width: 900px) {
+  .detail-grid    { grid-template-columns: 1fr; }
+  .detail-sidebar { position: static; }
+  .detail-hero-img { height: 280px; }
+}
+
+/* Contact grid responsive */
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr !important; }
+}
+
+/* Auth page responsive */
+@media (max-width: 480px) {
+  .auth-card { padding: 1.5rem; }
+  .auth-card form [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Hero responsive */
+@media (max-width: 768px) {
+  .hero-img-col { display: none; }
+  .hero-content { max-width: 100%; }
+  .hero-stats   { gap: 2rem; }
+  .search-hero .search-row { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 480px) {
+  .hero-stats { flex-direction: column; gap: 1rem; }
+  .search-hero .search-row { grid-template-columns: 1fr !important; }
+}
+
+/* Property detail booking sidebar responsive */
+@media (max-width: 560px) {
+  .prop-stat-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Table responsive tweaks */
+@media (max-width: 700px) {
+  thead th:nth-child(5),
+  tbody td:nth-child(5) { display: none; } /* hide message col on mobile */
+}
+
+/* Skeleton loader (optional) */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg2) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+
+/* Tooltip */
+[data-tip] { position: relative; cursor: help; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); font-size: 11px; padding: 4px 8px;
+  border-radius: var(--radius); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 20;
+}
+[data-tip]:hover::after { opacity: 1; }
+
+/* Print */
+@media print {
+  .navbar, .sidebar, footer, .btn { display: none !important; }
+  .admin-main { margin: 0 !important; }
+  body { background: white; color: black; }
+}
